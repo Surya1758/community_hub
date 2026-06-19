@@ -6,7 +6,7 @@ export const FAQ: React.FC = () => {
 
   const faqs = [
     {
-      q: 'What is the upfront cost of joining the Community Hub?',
+      q: 'What is the upfront cost of joining proto-2?',
       a: 'There is zero upfront cost. For our v0.01 MVP, the application fee is completely waived, and all workshops, meetups, and design sprints are fully accessible.'
     },
     {

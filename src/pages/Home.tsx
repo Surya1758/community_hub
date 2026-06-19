@@ -1,6 +1,7 @@
-import React from 'react';
-import { Calendar, Award, ArrowRight, Sparkles } from 'lucide-react';
+import React, { useState } from 'react';
+import { Calendar, Award, ArrowRight, ChevronsRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import heroImage from '../assets/hero 2.png';
 
 interface HomeProps {
   setActivePage: (page: string) => void;
@@ -9,8 +10,15 @@ interface HomeProps {
 
 export const Home: React.FC<HomeProps> = ({ setActivePage, onOpenAuth }) => {
   const { events, user } = useApp();
+  const [previewNoMeetup, setPreviewNoMeetup] = useState(false);
 
-  // Highlight first two events
+  // Get the next upcoming meetup (first meetup in the list)
+  const latestMeetup = events.find(e => e.type === 'meetup');
+
+  // Determine if meetup view is currently active (meetup exists and not previewing "no meetup" state)
+  const showMeetupActive = !!latestMeetup && !previewNoMeetup;
+
+  // Highlight first two events for the grid below
   const featuredEvents = events.slice(0, 2);
 
   const stats = [
@@ -20,107 +28,109 @@ export const Home: React.FC<HomeProps> = ({ setActivePage, onOpenAuth }) => {
     { value: '₹0', label: 'Upfront Cost' }
   ];
 
+  const trustedCompanies = ['OpenAI', 'Google', 'NVIDIA', 'Microsoft', 'ElevenLabs', 'Lovable', 'sarvam.ai', 'Meta', 'Palantir'];
+
   return (
     <div>
-      {/* Hero Section */}
-      <section style={{ position: 'relative', padding: '60px 0 80px 0', minHeight: '600px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-        
-        {/* Solarpunk Background Glow */}
-        <div style={{
-          position: 'absolute',
-          top: '-10%',
-          right: '5%',
-          width: '400px',
-          height: '400px',
-          background: 'radial-gradient(circle, rgba(0, 119, 255, 0.15) 0%, rgba(123, 44, 191, 0.05) 50%, transparent 100%)',
-          filter: 'blur(60px)',
-          zIndex: 0,
-          pointerEvents: 'none'
-        }}></div>
 
-        <div style={{ position: 'relative', zIndex: 1, maxWidth: '900px' }}>
-          
-          {/* Faded tag */}
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '9999px', padding: '6px 16px', fontSize: '13px', fontWeight: '500', color: 'var(--text-secondary)', marginBottom: '32px' }}>
-            <Sparkles size={14} className="text-gradient" />
-            <span>Community Hub v0.01 MVP</span>
-          </div>
+      {/* ═══════════════════════════════════════════════
+          HERO SECTION — Spartan AI inspired full-bleed  
+          ═══════════════════════════════════════════════ */}
+      <section className="hero-section">
+        {/* Interactive Preview Toggle Switch (Development/Testing Helper) */}
+        <button
+          onClick={() => setPreviewNoMeetup(!previewNoMeetup)}
+          className="hero-preview-toggle-btn"
+          title="Toggle between meetup-available and no-meetup layouts"
+        >
+          {previewNoMeetup ? '👀 Preview: Meetup View' : '👀 Preview: No-Meetup View'}
+        </button>
 
-          {/* Serif Hero Title */}
-          <h1 className="serif-title" style={{ fontSize: '4.2rem', lineHeight: '1.15', fontWeight: '700', marginBottom: '24px', letterSpacing: '-0.02em' }}>
-            Scale your ideas. <br />
-            <span className="text-gradient">Build with AI.</span>
-          </h1>
-
-          {/* GrowthX Progressive Text Fading Block */}
-          <div className="editorial-text" style={{ marginBottom: '40px', fontSize: '20px', fontWeight: '500', maxWidth: '780px', lineHeight: '1.6' }}>
-            <span className="highlight">
-              A community where anyone shipping digital products – engineers, founders, PMs with Cursor, designers with Figma – find a tribe of builders.
-            </span>{' '}
-            <span className="faded">
-              Some of them will become your co-founders. Some will review your portfolios. Some will hire you. None of that is guaranteed – but the environment where it can happen is.
-            </span>
-          </div>
-
-          {/* CTA Buttons */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center' }}>
-            {user ? (
-              <button
-                onClick={() => setActivePage('events')}
-                className="sidebar-btn-outline"
-                style={{ width: 'auto', padding: '16px 32px', background: '#0077FF', border: 'none' }}
-              >
-                Go to Events Console
-              </button>
-            ) : (
-              <button
-                onClick={onOpenAuth}
-                className="sidebar-btn-outline"
-                style={{ width: 'auto', padding: '16px 32px', background: '#0077FF', border: 'none' }}
-              >
-                Become a Member
-              </button>
-            )}
-
-            <button
-              onClick={() => setActivePage('learn')}
-              style={{
-                background: 'transparent',
-                border: 'none',
-                color: 'var(--text-primary)',
-                fontSize: '15px',
-                fontWeight: '600',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '12px 24px'
-              }}
-              onMouseEnter={(e) => e.currentTarget.style.color = 'var(--accent-cyan)'}
-              onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-primary)'}
-            >
-              <span>Explore Roadmaps</span>
-              <ArrowRight size={16} />
-            </button>
-          </div>
+        {/* Background Image Layer */}
+        <div className="hero-bg">
+          <img src={heroImage} alt="" className="hero-bg-img" />
+          {/* Top gradient: fades the image into the light content area */}
+          <div className="hero-gradient-top"></div>
+          {/* Bottom gradient: fades image into the dark bottom */}
+          <div className="hero-gradient-bottom"></div>
         </div>
-      </section>
 
-      {/* Trust Logo Strip */}
-      <section style={{ borderTop: '1px solid rgba(255,255,255,0.05)', borderBottom: '1px solid rgba(255,255,255,0.05)', padding: '32px 0', overflow: 'hidden' }}>
-        <p style={{ textTransform: 'uppercase', letterSpacing: '0.1em', fontSize: '11px', color: 'var(--text-faded)', textAlign: 'center', marginBottom: '20px', fontWeight: '700' }}>
-          Join 5,000+ ambitious minds from top global tech networks
-        </p>
-        <div style={{ display: 'flex', justifyContent: 'space-around', alignItems: 'center', gap: '32px', flexWrap: 'wrap', opacity: '0.45' }}>
-          {['OpenAI', 'Google', 'NVIDIA', 'Microsoft', 'ElevenLabs', 'Lovable', 'sarvam.ai', 'Meta', 'Palantir'].map((company, idx) => (
-            <div key={idx} style={{ fontSize: '16px', fontWeight: '700', fontFamily: 'var(--font-sans)', letterSpacing: '0.05em', color: '#FFF' }}>
-              {company}
+        {/* Content Layer */}
+        <div className="hero-content">
+          {/* Left column: headline + CTA */}
+          <div className="hero-text">
+            {/* Headline */}
+            <h1 className="hero-title serif-title">
+              <span className="hero-title-faded">Scale your ideas.</span>
+              <br />
+              <span className="hero-title-bold">Build with AI.</span>
+            </h1>
+
+            {/* Subtitle */}
+            <p className="hero-subtitle">
+              Deploy custom neural agents, LLMs, and automation in one seamless community-powered flow.
+            </p>
+
+            {/* CTA Button */}
+            <div className="hero-cta-group">
+              <button
+                onClick={user ? () => setActivePage('events') : onOpenAuth}
+                className={showMeetupActive ? "hero-cta-btn-solid" : "hero-cta-btn-glass"}
+              >
+                <div className="hero-cta-icon-box">
+                  <ChevronsRight size={16} />
+                </div>
+                <span>Start Build</span>
+              </button>
             </div>
-          ))}
+          </div>
+
+          {/* Right column: floating event card (only if meetup active) */}
+          {showMeetupActive && latestMeetup && (
+            <div className="hero-event-card-v2" onClick={() => setActivePage('events')}>
+              <div className="hero-event-card-img-wrapper-v2">
+                <img
+                  src={latestMeetup.coverImage}
+                  alt={latestMeetup.title}
+                  className="hero-event-card-img-v2"
+                />
+                <div className="hero-event-card-badge-v2">UPCOMING</div>
+              </div>
+              <div className="hero-event-card-footer-v2">
+                <div className="hero-event-card-info-v2">
+                  <h4 className="hero-event-card-title-v2">{latestMeetup.title}</h4>
+                  <p className="hero-event-card-subtitle-v2">
+                    // {latestMeetup.format} · {latestMeetup.date.split(',')[1]?.trim() || latestMeetup.date}
+                  </p>
+                </div>
+                <div className="hero-event-card-arrow-btn-v2">
+                  <ArrowRight size={16} />
+                </div>
+              </div>
+            </div>
+          )}
         </div>
+
+        {/* Bottom trust strip (only if meetup active) */}
+        {showMeetupActive && (
+          <div className="hero-trust-strip-v2">
+            <p className="hero-trust-label-v2">
+              +5,000 active members and 50+ projects shipped by our high-performance community.
+            </p>
+            <div className="hero-trust-logos-v2">
+              {trustedCompanies.map((company, idx) => (
+                <div key={idx} className="hero-trust-logo-v2">
+                  {company}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
-      {/* Live Stats counters */}
+      {/* ═══════════════════════════════════════════════
+          LIVE STATS COUNTERS
+          ═══════════════════════════════════════════════ */}
       <section style={{ padding: '80px 0' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '32px' }}>
           {stats.map((stat, index) => (
@@ -136,13 +146,15 @@ export const Home: React.FC<HomeProps> = ({ setActivePage, onOpenAuth }) => {
         </div>
       </section>
 
-      {/* Highlights slider section */}
+      {/* ═══════════════════════════════════════════════
+          FEATURED EVENTS GRID
+          ═══════════════════════════════════════════════ */}
       <section style={{ padding: '20px 0 80px 0' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '32px' }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', marginBottom: '8px' }}>
               <div className="section-header-line"></div>
-              <span style={{ fontSize: '12px', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--accent-blue)' }}>Events Hub</span>
+              <span style={{ fontSize: '12px', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--accent-blue)' }}>proto-2 Events</span>
             </div>
             <h2 className="serif-title" style={{ fontSize: '32px' }}>Featured sprints & meetups</h2>
           </div>
@@ -192,7 +204,9 @@ export const Home: React.FC<HomeProps> = ({ setActivePage, onOpenAuth }) => {
         </div>
       </section>
 
-      {/* Interactive Referral / Growth Hook card */}
+      {/* ═══════════════════════════════════════════════
+          REFERRAL / GROWTH HOOK CARD
+          ═══════════════════════════════════════════════ */}
       <section style={{
         background: 'linear-gradient(135deg, rgba(123, 44, 191, 0.15) 0%, rgba(0, 119, 255, 0.05) 100%)',
         border: '1px solid rgba(255,255,255,0.08)',
@@ -211,7 +225,7 @@ export const Home: React.FC<HomeProps> = ({ setActivePage, onOpenAuth }) => {
             Invite friends. Unlock certifications.
           </h3>
           <p style={{ fontSize: '14px', color: 'var(--text-secondary)', marginBottom: '32px', lineHeight: '1.6' }}>
-            Earn 50 Hub Points for every professional who registers using your referral link. Redeem points for premium certificates and special portfolio credentials.
+            Earn 50 proto-2 Points for every professional who registers using your referral link. Redeem points for premium certificates and special portfolio credentials.
           </p>
           <button
             onClick={user ? () => setActivePage('profile') : onOpenAuth}

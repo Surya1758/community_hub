@@ -20,7 +20,7 @@ export const AdminDashboard: React.FC = () => {
   const [category, setCategory] = useState('AI');
   const speakerName = 'Apurva Rao';
   const speakerAvatar = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80';
-  const speakerBio = 'Memberships Lead at Community Hub.';
+  const speakerBio = 'Memberships Lead at proto-2.';
   const [customQuestions, setCustomQuestions] = useState<string[]>(['Portfolio Link']);
   const [newQuestion, setNewQuestion] = useState('');
 

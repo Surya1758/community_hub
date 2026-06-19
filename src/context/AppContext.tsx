@@ -167,21 +167,21 @@ const INITIAL_EVENTS: AppEvent[] = [
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [events, setEvents] = useState<AppEvent[]>(() => {
-    const saved = localStorage.getItem('hub_events');
+    const saved = localStorage.getItem('proto2_events');
     return saved ? JSON.parse(saved) : INITIAL_EVENTS;
   });
 
   const [user, setUser] = useState<User | null>(() => {
-    const saved = localStorage.getItem('hub_user');
+    const saved = localStorage.getItem('proto2_user');
     return saved ? JSON.parse(saved) : null;
   });
 
   useEffect(() => {
-    localStorage.setItem('hub_events', JSON.stringify(events));
+    localStorage.setItem('proto2_events', JSON.stringify(events));
   }, [events]);
 
   useEffect(() => {
-    localStorage.setItem('hub_user', JSON.stringify(user));
+    localStorage.setItem('proto2_user', JSON.stringify(user));
   }, [user]);
 
   const login = (name: string, email: string, phone: string) => {

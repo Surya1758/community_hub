@@ -37,7 +37,7 @@ export const Footer: React.FC<FooterProps> = ({ setActivePage }) => {
         pointerEvents: 'none',
         zIndex: 0
       }}>
-        COMMUNITY HUB
+        PROTO-2
       </div>
 
       <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexWrap: 'wrap', gap: '48px', justifyContent: 'space-between', marginBottom: '64px' }}>
@@ -45,8 +45,8 @@ export const Footer: React.FC<FooterProps> = ({ setActivePage }) => {
         {/* Left Branding & Newsletter Column */}
         <div style={{ flex: '1 1 320px', maxWidth: '400px' }}>
           <a href="#" onClick={() => setActivePage('home')} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '24px', fontWeight: '700', textDecoration: 'none', color: '#FFF', marginBottom: '16px' }}>
-            <span style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic' }}>Community</span>
-            <span className="text-gradient">Hub</span>
+            <span style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic' }}>proto-</span>
+            <span className="text-gradient">2</span>
           </a>
           <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: '1.6', marginBottom: '24px' }}>
             Join our ecosystem to acquire practical skills, construct verified project portfolios, form teams, and unlock career opportunities.
@@ -227,7 +227,7 @@ export const Footer: React.FC<FooterProps> = ({ setActivePage }) => {
         color: 'var(--text-faded)'
       }}>
         <div>
-          © {new Date().getFullYear()} Community Hub. All Rights Reserved.
+          © {new Date().getFullYear()} proto-2. All Rights Reserved.
         </div>
         <div style={{ display: 'flex', gap: '24px' }}>
           <a href="#" style={{ color: 'inherit', textDecoration: 'none' }}>Privacy Policy</a>

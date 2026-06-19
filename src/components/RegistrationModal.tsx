@@ -8,9 +8,10 @@ interface RegistrationModalProps {
   event: AppEvent;
   isOpen: boolean;
   onClose: () => void;
+  onSuccess?: () => void;
 }
 
-export const RegistrationModal: React.FC<RegistrationModalProps> = ({ event, isOpen, onClose }) => {
+export const RegistrationModal: React.FC<RegistrationModalProps> = ({ event, isOpen, onClose, onSuccess }) => {
   const { registerForEvent, user } = useApp();
   const [step, setStep] = useState(1);
   const [name, setName] = useState('');
@@ -115,7 +116,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({ event, isO
     }, 2000);
   };
 
-  const shareText = `Just registered for the "${event.title}" on Community Hub! Join me here:`;
+  const shareText = `Just registered for the "${event.title}" on proto-2! Join me here:`;
   const shareUrl = window.location.href;
 
   return (
@@ -447,7 +448,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({ event, isO
               <div style={{ background: 'rgba(0, 0, 0, 0.03)', border: '1px solid #E5E7EB', borderRadius: '16px', padding: '20px', marginBottom: '32px' }}>
                 <h4 style={{ fontSize: '14px', fontWeight: '700', marginBottom: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
                   <Share2 size={16} />
-                  <span>Bring a colleague & earn +50 Hub Points!</span>
+                  <span>Bring a colleague & earn +50 proto-2 Points!</span>
                 </h4>
                 <p style={{ fontSize: '12px', color: '#6B7280', marginBottom: '16px' }}>
                   Share your participation on socials. Your custom link rewards you referral badges!
@@ -503,7 +504,10 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({ event, isO
               </div>
 
               <button
-                onClick={onClose}
+                onClick={() => {
+                  if (onSuccess) onSuccess();
+                  else onClose();
+                }}
                 style={{
                   background: '#111827',
                   color: '#FFF',

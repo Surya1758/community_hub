@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AppProvider } from './context/AppContext';
+import { AppProvider, useApp } from './context/AppContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { Home } from './pages/Home';
@@ -13,13 +13,40 @@ import { AdminDashboard } from './pages/AdminDashboard';
 
 function AppContent() {
   const [activePage, setActivePage] = useState<string>('home');
+  const { events } = useApp();
+
+  // Events page navigation state (lifted up for sidebar integration)
+  const [eventsTab, setEventsTab] = useState<'meetups' | 'competitions' | 'my-participation'>('meetups');
+  const [consoleSubTab, setConsoleSubTab] = useState<'summary' | 'updates' | 'tasks' | 'submission' | 'resources'>('summary');
+  const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
+
+  const selectedEvent = events.find(e => e.id === selectedEventId) || null;
+
+  // When navigating away from Events, reset sub-states
+  const handleSetActivePage = (page: string) => {
+    if (page !== 'events') {
+      setEventsTab('meetups');
+      setConsoleSubTab('summary');
+      setSelectedEventId(null);
+    }
+    setActivePage(page);
+  };
 
   const renderPage = () => {
     switch (activePage) {
       case 'home':
-        return <Home setActivePage={setActivePage} onOpenAuth={() => setActivePage('auth')} />;
+        return <Home setActivePage={handleSetActivePage} onOpenAuth={() => handleSetActivePage('auth')} />;
       case 'events':
-        return <Events />;
+        return (
+          <Events
+            activeTab={eventsTab}
+            setActiveTab={setEventsTab}
+            consoleSubTab={consoleSubTab}
+            setConsoleSubTab={setConsoleSubTab}
+            selectedEventId={selectedEventId}
+            setSelectedEventId={setSelectedEventId}
+          />
+        );
       case 'learn':
         return <Learn />;
       case 'faq':
@@ -31,9 +58,9 @@ function AppContent() {
       case 'admin':
         return <AdminDashboard />;
       case 'auth':
-        return <AuthPage onSuccess={() => setActivePage('home')} />;
+        return <AuthPage onSuccess={() => handleSetActivePage('home')} />;
       default:
-        return <Home setActivePage={setActivePage} onOpenAuth={() => setActivePage('auth')} />;
+        return <Home setActivePage={handleSetActivePage} onOpenAuth={() => handleSetActivePage('auth')} />;
     }
   };
 
@@ -42,8 +69,21 @@ function AppContent() {
       {/* Left persistent sidebar navigation */}
       <Navbar
         activePage={activePage}
-        setActivePage={setActivePage}
-        onOpenAuth={() => setActivePage('auth')}
+        setActivePage={handleSetActivePage}
+        onOpenAuth={() => handleSetActivePage('auth')}
+        eventsTab={eventsTab}
+        setEventsTab={(tab) => {
+          setEventsTab(tab);
+          setSelectedEventId(null);
+          setConsoleSubTab('summary');
+        }}
+        consoleSubTab={consoleSubTab}
+        setConsoleSubTab={setConsoleSubTab}
+        selectedEvent={selectedEvent}
+        onBackFromConsole={() => {
+          setSelectedEventId(null);
+          setConsoleSubTab('summary');
+        }}
       />
 
       {/* Right Content area */}
@@ -53,7 +93,7 @@ function AppContent() {
         </main>
         
         {/* Mega Footer at bottom */}
-        <Footer setActivePage={setActivePage} />
+        <Footer setActivePage={handleSetActivePage} />
       </div>
     </div>
   );

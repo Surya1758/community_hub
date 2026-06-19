@@ -26,7 +26,7 @@ export const AboutUs: React.FC = () => {
   const milestones = [
     { year: '2025', title: 'Community Inception', desc: 'Launched as a private Discord channel connecting Product Managers with early-career UI/UX designers.' },
     { year: '2025', title: 'First Sprint Launch', desc: 'Hosted our first 48-hour Mobile Banking Design Sprint with 120+ participants.' },
-    { year: '2026', title: 'Interactive Hub Launch (v0.01)', desc: 'Released the integrated web portal, uniting portfolios, events checklist consoles, and learning roadmaps.' }
+    { year: '2026', title: 'Interactive proto-2 Launch (v0.01)', desc: 'Released the integrated web portal, uniting portfolios, events checklist consoles, and learning roadmaps.' }
   ];
 
   return (

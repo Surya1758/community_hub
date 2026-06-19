@@ -224,7 +224,7 @@ export const Profile: React.FC = () => {
         }}>
           <h4 style={{ fontSize: '20px', fontWeight: '700', marginBottom: '8px' }}>Exclusive Partner Privileges</h4>
           <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '24px' }}>
-            Get exclusive mock subscription deals from top tech brands as a registered Hub member.
+            Get exclusive mock subscription deals from top tech brands as a registered proto-2 member.
           </p>
 
           {/* Floating logos scatter cloud */}
